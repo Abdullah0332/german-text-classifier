@@ -1,0 +1,395 @@
+{
+  "model": "tfidf_logreg",
+  "dataset": {
+    "name": "10kGNAD",
+    "train_sha256": "e0c0fa6ffd83e351173a800b3879f8a1a31a97058ec8615bed8becfc475cc607",
+    "test_sha256": "68ba71a01919261f36b362b6a31e7fa34255dde102a5586db23d72eae2e41514",
+    "n_train": 9245,
+    "n_test": 1028,
+    "train_class_counts": {
+      "Etat": 601,
+      "Inland": 913,
+      "International": 1360,
+      "Kultur": 485,
+      "Panorama": 1510,
+      "Sport": 1081,
+      "Web": 1509,
+      "Wirtschaft": 1270,
+      "Wissenschaft": 516
+    },
+    "test_class_counts": {
+      "Etat": 67,
+      "Inland": 102,
+      "International": 151,
+      "Kultur": 54,
+      "Panorama": 168,
+      "Sport": 120,
+      "Web": 168,
+      "Wirtschaft": 141,
+      "Wissenschaft": 57
+    },
+    "train_words_median": 298.0,
+    "train_words_p95": 817.0,
+    "duplicate_texts_in_train": 1,
+    "test_texts_also_in_train": 1
+  },
+  "selection": {
+    "method": "5-fold stratified CV on the training split, macro F1",
+    "best_params": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "C": 100.0
+    },
+    "grid": [
+      {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "C": 100.0,
+        "mean_macro_f1": 0.8524270776209679,
+        "std_macro_f1": 0.00702101941438619
+      },
+      {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "C": 10.0,
+        "mean_macro_f1": 0.8522963333068712,
+        "std_macro_f1": 0.008046102780029877
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "C": 100.0,
+        "mean_macro_f1": 0.8464037580736627,
+        "std_macro_f1": 0.005749905307641852
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "C": 10.0,
+        "mean_macro_f1": 0.8390062930422879,
+        "std_macro_f1": 0.00422515067482809
+      },
+      {
+        "ngram_range": [
+          1,
+          1
+        ],
+        "C": 1.0,
+        "mean_macro_f1": 0.8255610157370488,
+        "std_macro_f1": 0.005798303087054189
+      },
+      {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "C": 1.0,
+        "mean_macro_f1": 0.7907807142045895,
+        "std_macro_f1": 0.007034587657179767
+      }
+    ],
+    "search_seconds": 241.9
+  },
+  "vocabulary_size": 76986,
+  "majority_class_test": {
+    "accuracy": 0.16342412451361868,
+    "macro_f1": 0.031215161649944256
+  },
+  "test": {
+    "accuracy": 0.8861867704280155,
+    "macro_f1": 0.8911372872243223,
+    "per_class": {
+      "Etat": {
+        "precision": 0.9454545454545454,
+        "recall": 0.7761194029850746,
+        "f1": 0.8524590163934426,
+        "support": 67
+      },
+      "Inland": {
+        "precision": 0.8653846153846154,
+        "recall": 0.8823529411764706,
+        "f1": 0.8737864077669902,
+        "support": 102
+      },
+      "International": {
+        "precision": 0.8775510204081632,
+        "recall": 0.8543046357615894,
+        "f1": 0.8657718120805369,
+        "support": 151
+      },
+      "Kultur": {
+        "precision": 0.9230769230769231,
+        "recall": 0.8888888888888888,
+        "f1": 0.9056603773584906,
+        "support": 54
+      },
+      "Panorama": {
+        "precision": 0.8171428571428572,
+        "recall": 0.8511904761904762,
+        "f1": 0.8338192419825073,
+        "support": 168
+      },
+      "Sport": {
+        "precision": 0.9915254237288136,
+        "recall": 0.975,
+        "f1": 0.9831932773109243,
+        "support": 120
+      },
+      "Web": {
+        "precision": 0.9058823529411765,
+        "recall": 0.9166666666666666,
+        "f1": 0.9112426035502958,
+        "support": 168
+      },
+      "Wirtschaft": {
+        "precision": 0.8322147651006712,
+        "recall": 0.8794326241134752,
+        "f1": 0.8551724137931035,
+        "support": 141
+      },
+      "Wissenschaft": {
+        "precision": 0.9310344827586207,
+        "recall": 0.9473684210526315,
+        "f1": 0.9391304347826087,
+        "support": 57
+      }
+    },
+    "confusion_matrix": [
+      [
+        52,
+        2,
+        3,
+        0,
+        3,
+        0,
+        5,
+        2,
+        0
+      ],
+      [
+        0,
+        90,
+        1,
+        2,
+        3,
+        0,
+        0,
+        5,
+        1
+      ],
+      [
+        2,
+        1,
+        129,
+        0,
+        12,
+        1,
+        0,
+        5,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        48,
+        4,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        7,
+        2,
+        143,
+        0,
+        2,
+        6,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        117,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        0,
+        5,
+        0,
+        154,
+        5,
+        1
+      ],
+      [
+        0,
+        3,
+        4,
+        0,
+        3,
+        0,
+        7,
+        124,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        54
+      ]
+    ],
+    "labels": [
+      "Etat",
+      "Inland",
+      "International",
+      "Kultur",
+      "Panorama",
+      "Sport",
+      "Web",
+      "Wirtschaft",
+      "Wissenschaft"
+    ]
+  },
+  "top_terms": {
+    "Etat": [
+      "orf",
+      "journalisten",
+      "tv",
+      "chefredakteur",
+      "sendung",
+      "zeitung",
+      "sender",
+      "medien",
+      "werbung",
+      "krone"
+    ],
+    "Inland": [
+      "spö",
+      "fpö",
+      "övp",
+      "wien",
+      "freiheitlichen",
+      "grünen",
+      "uni",
+      "stronach",
+      "partei",
+      "schulen"
+    ],
+    "International": [
+      "getötet",
+      "partei",
+      "präsident",
+      "parlament",
+      "is",
+      "premier",
+      "regierung",
+      "soldaten",
+      "iran",
+      "russland"
+    ],
+    "Kultur": [
+      "künstler",
+      "theater",
+      "band",
+      "album",
+      "kunst",
+      "werk",
+      "sänger",
+      "bühne",
+      "film",
+      "regisseur"
+    ],
+    "Panorama": [
+      "flüchtlinge",
+      "polizei",
+      "frau",
+      "mann",
+      "behörden",
+      "menschen",
+      "bezirk",
+      "angeklagte",
+      "wiener",
+      "stadt"
+    ],
+    "Sport": [
+      "saison",
+      "fußball",
+      "trainer",
+      "fc",
+      "fifa",
+      "wm",
+      "liga",
+      "gegen",
+      "sieg",
+      "ich"
+    ],
+    "Web": [
+      "nutzer",
+      "internet",
+      "apple",
+      "unternehmen",
+      "google",
+      "microsoft",
+      "netz",
+      "facebook",
+      "windows",
+      "smartphone"
+    ],
+    "Wirtschaft": [
+      "banken",
+      "bank",
+      "unternehmen",
+      "vw",
+      "hypo",
+      "chef",
+      "konzern",
+      "wien",
+      "prozent",
+      "euro"
+    ],
+    "Wissenschaft": [
+      "forscher",
+      "wissenschafter",
+      "universität",
+      "tiere",
+      "forschung",
+      "erde",
+      "fachblatt",
+      "institut",
+      "studie",
+      "museum"
+    ]
+  },
+  "environment": {
+    "python": "3.13.9",
+    "scikit_learn": "1.10.0",
+    "seed": 42
+  }
+}
