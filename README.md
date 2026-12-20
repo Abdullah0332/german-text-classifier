@@ -96,7 +96,7 @@ Covered: CSV parsing with semicolons, quotes, apostrophes and umlauts in the tex
 
 Not covered: the transformer training loop itself, because it needs torch and the pretrained weights.
 
-GitHub Actions runs the same command on Python 3.10 and 3.13 (`.github/workflows/tests.yml`).
+GitHub Actions runs the same command on Python 3.10 and 3.13 (`.github/workflows/tests.yml`). Both jobs passed on 20 December 2026.
 
 ## Results
 
@@ -155,7 +155,6 @@ Two things in the data:
   - A GPU, or Apple silicon through MPS. The script picks CUDA, then MPS, then CPU. It will also run on CPU. That has not been timed; three epochs over about 8,300 articles at 256 tokens will be slow.
 
   Because the loop has never been executed, expect to fix something on the first run. The parts that could be tested without torch are tested: the validation split, the warmup schedule arithmetic, config validation, device choice, and the logits-to-metrics path it shares with the baseline.
-- GitHub Actions workflow. The file is in the repository, but nothing has been pushed, so it has never run on GitHub.
 
 ## Limitations
 
