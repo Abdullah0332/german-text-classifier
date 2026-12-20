@@ -56,7 +56,7 @@ Design decisions:
 
 ## How to run
 
-Python 3.10 or newer.
+Python 3.11 or newer.
 
 ```bash
 python3 -m venv .venv
@@ -96,7 +96,7 @@ Covered: CSV parsing with semicolons, quotes, apostrophes and umlauts in the tex
 
 Not covered: the transformer training loop itself, because it needs torch and the pretrained weights.
 
-GitHub Actions runs the same command on Python 3.10 and 3.13 (`.github/workflows/tests.yml`). Both jobs passed on 20 December 2026.
+GitHub Actions runs the same command on Python 3.11 and 3.15 (`.github/workflows/tests.yml`). Both jobs passed on 20 December 2026.
 
 ## Results
 
